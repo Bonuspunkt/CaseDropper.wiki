@@ -86,52 +86,13 @@ end
 
 ## Shipped Scripts
 
-### The Cyrillic Script
+Example scripts live in `scripts/`. We're not going to enumerate them here — that would ruin the surprise. Run `ls scripts/` and discover what awaits you. Each one follows the same pattern: a lookup table, a `rewrite(path)` function, extension preservation, slash preservation.
 
-The Latin → Cyrillic/Ukrainian script maps characters to homoglyphs, decoded from the obfuscated JavaScript source of [fsymbols.com](https://fsymbols.com/).
-
-**Single-character mappings (28):**
-
-| Latin | → | Cyrillic | Unicode | | Latin | → | Cyrillic | Unicode |
-|-------|---|----------|---------|-|-------|---|----------|---------|
-| b | → | в | U+0432 | | A | → | Д | U+0414 |
-| e | → | є | U+0454 | | E | → | Є | U+0404 |
-| h | → | н | U+043D | | G | → | Б | U+0411 |
-| i | → | ї | U+0457 | | I | → | Ї | U+0407 |
-| k | → | к | U+043A | | K | → | К | U+041A |
-| m | → | м | U+043C | | N | → | И | U+0418 |
-| n | → | и | U+0438 | | O | → | О | U+041E |
-| o | → | о | U+043E | | R | → | Я | U+042F |
-| r | → | я | U+044F | | S | → | ₴ | U+20B4 |
-| s | → | š | U+0161 | | U | → | Ц | U+0426 |
-| t | → | т | U+0442 | | W | → | Щ | U+0429 |
-| u | → | ц | U+0446 | | X | → | Ж | U+0416 |
-| w | → | ш | U+0448 | | Y | → | У | U+0423 |
-| x | → | ж | U+0436 | | 3 | → | З | U+0417 |
-| y | → | у | U+0443 | | | | | |
-
-**Digraph replacements (4):**
-
-| Digraph | → | Cyrillic | Unicode |
-|---------|---|----------|---------|
-| io | → | ю | U+044E |
-| IO | → | Ю | U+042E |
-| bi | → | ы | U+044B |
-| BI | → | Ы | U+042B |
-
-Digraphs are matched before single characters, so `bio` → `ыо` (not `вїо`).
-
-**Example:** `index.html` → `їиdєx.html` (the `i`, `n`, `e` are replaced; `d` and `x` are *not* in the lowercase mapping because the original fsymbols.com mapping doesn't include them)
-
-Wait — `x` maps to `ж`. So `index.html` → `їиdєж.html`. No wait — let me check. `i→ї`, `n→и`, `d` has no mapping, `e→є`, `x→ж`. So it's `їиdєж.html`.
-
-Actually no — there's the digraph check. `in` is not a digraph. `nd` is not a digraph. So it processes character by character: `i→ї`, `n→и`, `d→d`, `e→є`, `x→ж` → `їиdєж.html`.
-
-The point is: the mapping is deterministic, the output is predictable, and your browser will percent-encode all of this into something that looks like a QR code had a stroke. The server decodes it and serves the file. This is what computers were invented for.
+Some map characters to other alphabets. Some make your URLs look like they were typeset by a graphic designer having a breakdown. All of them are deterministic, all of them produce predictable output, and all of them will make your browser's URL bar look like a QR code had a stroke. The server decodes it and serves the file. This is what computers were invented for.
 
 ### `scripts/smallcaps.lua`
 
-Maps lowercase Latin letters to Unicode small capital letters:
+The one we'll talk about. Maps lowercase Latin letters to Unicode small capital letters:
 
 | a→ᴀ | b→ʙ | c→ᴄ | d→ᴅ | e→ᴇ | f→ꜰ | g→ɢ | h→ʜ |
 |-----|-----|-----|-----|-----|-----|-----|-----|

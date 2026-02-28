@@ -66,11 +66,9 @@ See [[Lua URL Rewriting]] for the full deep dive.
 
 ### What scripts ship with it?
 
-Two Lua scripts live in `scripts/`:
+Example scripts live in `scripts/`. We're not going to tell you what they do. That's between you and `ls`. Some of them map characters to other alphabets. Some of them make your URLs look like a ransom note written by a Unicode enthusiast. All of them preserve file extensions, because we're unhinged, not irresponsible.
 
-**The Cyrillic script** maps Latin characters to Cyrillic and Ukrainian homoglyphs. 28 single-character substitutions and 4 digraph replacements (`io→ю`, `IO→Ю`, `bi→ы`, `BI→Ы`). When applied to `index.html`, it produces something that your browser percent-encodes into what looks like a cat walked across a URL bar, and the server decodes it back and serves the file. It's deterministic. It's reversible. It is not useful. But it works, and it works in Zig, and it works across 9 CPU architectures, and that's what matters.
-
-**The smallcaps script** maps lowercase Latin letters to Unicode small capital letters. `index.html` becomes `ɪɴᴅᴇx.html`. It looks like someone found the "small caps" button in Microsoft Word and applied it to a URL. 24 letters are mapped. `q` is not mapped because Unicode has no widely-supported small capital Q, and we refuse to ship incomplete homoglyphs. We have standards. Low standards, but standards.
+Write your own. The contract is: define `rewrite(path)`, return a string or `nil`. The server does the rest.
 
 ---
 

@@ -47,7 +47,7 @@ All of this is done. Shipped. In production. Running on scratch containers acros
 - [x] Aliases stored in the same `StringHashMap` — the hash map doesn't know they came from Lua and it doesn't need to know
 - [x] musl libc linkage — Lua needs libc, musl keeps it static, the binary remains a single file, the container remains `FROM scratch`, purity is *nuanced*
 - [x] URL percent-decoding in `normalizePath` — browsers percent-encode Unicode, the server decodes it, the hash map resolves it, the file is served
-- [x] Latin → Cyrillic/Ukrainian script — URL aliases via homoglyph substitution, decoded from the obfuscated JavaScript source of fsymbols.com because that's a normal way to spend an evening
+- [x] Example Lua scripts — shipped in `scripts/`, discoverable by the curious, regrettable by the cautious
 - [x] `smallcaps.lua` — Latin → Unicode small caps, because after Cyrillic homoglyphs, small caps felt *restrained*
 - [x] Hot reload with Lua — filesystem changes trigger a rebuild that re-runs the Lua script on every path, regenerating all aliases from scratch
 - [x] First-write-wins collision handling — real file paths always beat Lua aliases, Lua aliases don't overwrite each other, the hash map is fair
